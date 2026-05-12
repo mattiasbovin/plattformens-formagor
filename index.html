@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plattformens förmågor — interaktiv utforskare</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061426;--bg2:#0b2f5f;--panel:#121b2d;--panel2:#172236;--line:rgba(255,255,255,.12);--text:#f8fbff;--muted:rgba(248,251,255,.65);--muted2:rgba(248,251,255,.42);--a:#4db8ff;--b:#00d1c1;--c:#ff982a;--d:#8d5cff;--glow:rgba(77,184,255,.22)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;background:radial-gradient(circle at 20% 0%,#0b7dcc 0,#075faa 28%,#063b73 58%,#061426 100%);color:var(--text);overflow-x:hidden}.app{display:grid;grid-template-columns:1fr 360px;min-height:100vh}.main{padding:54px 44px 36px}.eyebrow{font:700 .78rem 'JetBrains Mono';letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.68);margin-bottom:12px}.title{font-size:clamp(2.4rem,5vw,4.2rem);letter-spacing:-.055em;line-height:1;margin-bottom:8px}.subtitle{font-size:1.2rem;color:rgba(255,255,255,.68);margin-bottom:30px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}.btn:hover,.btn.active{background:rgba(255,255,255,.14);box-shadow:0 0 28px rgba(255,255,255,.08)}.grid{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:18px}.cat{border:1px solid var(--line);background:rgba(18,27,45,.78);backdrop-filter:blur(12px);border-radius:22px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.18)}.cat-head{padding:20px 18px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center}.bubble{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 1.35rem 'JetBrains Mono';border:1px solid currentColor;background:rgba(255,255,255,.04)}.cat-title{font:800 .9rem 'JetBrains Mono';letter-spacing:.32em}.cat-sub{font-size:.78rem;color:var(--muted);margin-top:2px}.cat[data-cat=A]{--col:var(--a)}.cat[data-cat=B]{--col:var(--b)}.cat[data-cat=C]{--col:var(--c)}.cat[data-cat=D]{--col:var(--d)}.cat .bubble,.cat .cat-title{color:var(--col)}.cards{padding:12px}.cap{position:relative;border-left:4px solid var(--col);background:rgba(255,255,255,.045);border-radius:0 12px 12px 0;margin-bottom:10px;padding:13px 12px 13px 14px;cursor:pointer;transition:.22s}.cap:hover{background:rgba(255,255,255,.095);transform:translateY(-2px)}.cap.selected{outline:2px solid var(--col);box-shadow:0 0 28px rgba(255,255,255,.12)}.id{display:inline-block;font:800 .72rem 'JetBrains Mono';color:var(--col);background:rgba(0,0,0,.22);padding:3px 8px;border-radius:3px;margin-bottom:8px}.cap h3{font-size:.9rem;line-height:1.24;margin-bottom:5px}.cap p{font-size:.74rem;color:var(--muted);line-height:1.45}.side{border-left:1px solid var(--line);background:rgba(6,20,38,.72);backdrop-filter:blur(18px);padding:28px 24px;position:sticky;top:0;height:100vh;overflow-y:auto}.side h2{font-size:1.25rem;letter-spacing:-.02em;margin-bottom:6px}.side .small{font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:20px}.detail-card{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.055);padding:18px;margin-bottom:14px}.detail-id{font:800 .78rem 'JetBrains Mono';color:var(--sel,#4db8ff);margin-bottom:8px}.detail-title{font-size:1.2rem;font-weight:800;line-height:1.2;margin-bottom:8px}.detail-text{font-size:.85rem;color:var(--muted);line-height:1.65}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{font-size:.72rem;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:5px 8px;color:var(--muted);background:rgba(255,255,255,.04)}.chain{display:flex;flex-direction:column;gap:8px}.step{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.045)}.step b{font-size:.78rem;color:var(--sel,#4db8ff)}.step span{display:block;color:var(--muted);font-size:.78rem;margin-top:3px;line-height:1.45}.footer{position:fixed;left:44px;bottom:18px;color:rgba(255,255,255,.44);font-size:.72rem}@media(max-width:1100px){.app{grid-template-columns:1fr}.side{position:relative;height:auto}.grid{grid-template-columns:repeat(2,1fr)}.footer{position:static;padding:0 44px 24px}}@media(max-width:680px){.main{padding:36px 20px}.grid{grid-template-columns:1fr}.toolbar{display:none}.footer{padding:0 20px 20px}.side{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<main class="main">
+  <div class="eyebrow">Capability Explorer</div>
+  <h1 class="title">Plattformens förmågor</h1>
+  <div class="subtitle">14 förmågor i fyra kategorier — utforska vad varje förmåga gör och hur den samverkar med andra.</div>
+  <div class="toolbar" id="toolbar"><button class="btn active" data-filter="ALL">Alla</button><button class="btn" data-filter="A">Förstå</button><button class="btn" data-filter="B">Agera</button><button class="btn" data-filter="C">Övervaka</button><button class="btn" data-filter="D">Dela</button></div>
+  <section class="grid" id="grid"></section>
+</main>
+<aside class="side" id="side">
+  <h2>Välj en förmåga</h2>
+  <p class="small">Klicka på ett kort för att se beskrivning, typiska användningar, datatyper och hur förmågan samspelar i en värdekedja.</p>
+  <div class="detail-card"><div class="detail-title">Förstå → Agera → Övervaka → Dela</div><div class="detail-text">Tanken är att visa plattformen som ett system av förmågor, inte som en lista av funktioner.</div></div>
+</aside>
+</div>
+<div class="footer">Interaktiv HTML-prototyp · inga externa beroenden för själva interaktionen</div>
+<script>
+const CATS=[
+ {id:'A',name:'FÖRSTÅ',sub:'Insikt & analys',color:'var(--a)'},
+ {id:'B',name:'AGERA',sub:'Operativ förmåga',color:'var(--b)'},
+ {id:'C',name:'ÖVERVAKA',sub:'Realtid & automation',color:'var(--c)'},
+ {id:'D',name:'DELA',sub:'Samverkan & plattform',color:'var(--d)'}
+];
+const CAPS=[
+ {id:'F1',cat:'A',name:'Kartografi & visualisering',short:'Tematiska kartor, referenskartor, atlaser',desc:'Gör komplex platsinformation begriplig genom kartor, symbolik, skalnivåer och visuella berättelser.',uses:['tematiska kartor','beslutsunderlag','kartserier','visuell prioritering'],data:['vektordata','rasterdata','basdata','teman']},
+ {id:'F2',cat:'A',name:'Spatial analys & datavetenskap',short:'Modellering, geostatistik, maskininlärning',desc:'Identifierar mönster, samband, närhet, risker och potential genom geografisk analys och datavetenskap.',uses:['overlay','närhet','kluster','riskmodellering'],data:['geodata','statistik','nätverk','prognoser']},
+ {id:'F3',cat:'A',name:'Bild- & fjärranalys',short:'Spektralanalys, förändringsdetektion, tidsserier',desc:'Tolkar satellit-, flyg- och bilddata för att följa förändring, klassificera mark och upptäcka avvikelser.',uses:['förändringsdetektion','klassificering','tidsserieanalys','ytkartering'],data:['satellit','ortofoto','drönarbilder','raster']},
+ {id:'F4',cat:'A',name:'3D-visualisering & analys',short:'Terrängmodeller, stadsmodeller, inomhusmiljöer',desc:'Analyserar höjd, volym, sikt, skuggning, terräng, byggnader och komplexa miljöer i tre dimensioner.',uses:['siktanalys','skuggning','volym','digital tvilling'],data:['3D-objekt','mesh','BIM','höjddata']},
+ {id:'F5',cat:'B',name:'Dashboards & lägesbilder',short:'Nulägesbilder med kartor och indikatorer',desc:'Samlar kartor, indikatorer och status i en gemensam vy för styrning, uppföljning och operativa beslut.',uses:['KPI:er','lägesbild','status','prioritering'],data:['tidsserier','ärenden','sensorer','lager']},
+ {id:'F6',cat:'B',name:'Mobila arbetsflöden',short:'Datainsamling, inspektion — online och offline',desc:'Flyttar GIS från kontoret till fältet genom formulär, kartor, foton, uppdrag och återrapportering.',uses:['inventering','inspektion','arbetsorder','fältrapport'],data:['formulär','GPS','foto','offlinekartor']},
+ {id:'F7',cat:'B',name:'Ruttning & logistik',short:'Ruttoptimering, servicezoner, fleet tracking',desc:'Optimerar vägar, zoner, restider och resurser utifrån nätverk, kapacitet, hinder och prioriteringar.',uses:['ruttoptimering','serviceområden','evakuering','flöden'],data:['vägnät','restriktioner','fordon','målpunkter']},
+ {id:'F8',cat:'B',name:'Geokodning & berikning',short:'Adresser → koordinater, platsbaserad berikning',desc:'Kopplar adresser, objekt och tabeller till plats och berikar data med demografi, service eller kontext.',uses:['adressmatchning','platskoppling','berikning','områdesprofil'],data:['adresser','register','POI','statistik']},
+ {id:'F9',cat:'C',name:'IoT & realtidsanalys',short:'Sensornätverk, geoevents, triggers',desc:'Tar in flöden från sensorer och system för att upptäcka händelser, trigga åtgärder och visa realtidsläge.',uses:['sensorflöden','larm','triggers','realtidskarta'],data:['IoT','API-flöden','GPS','telemetri']},
+ {id:'F10',cat:'C',name:'AI & automatiserad tolkning',short:'Objektidentifiering, klassificering',desc:'Automatiserar tolkning av bilder, text, objekt och mönster för att skala upp analys och minska manuellt arbete.',uses:['objektdetektion','klassificering','prediktion','avvikelse'],data:['bilder','features','text','historik']},
+ {id:'F11',cat:'C',name:'Big Data & bearbetning',short:'Massiva datamängder, mobilitetsflöden',desc:'Bearbetar stora datamängder över tid och rum för trendanalys, simuleringar och storskaliga beslutsunderlag.',uses:['batchanalys','tidsserier','mobilitetsdata','datapipelines'],data:['stora tabeller','flöden','historik','rasterserier']},
+ {id:'F12',cat:'D',name:'Portaler & datadelning',short:'Publicering, delning, åtkomstkontroll',desc:'Skapar gemensamma ytor för behörighetsstyrd delning, publicering, metadata, samverkan och informationsprodukter.',uses:['portal','behörighet','metadata','samverkan'],data:['tjänster','webbkartor','appar','metadata']},
+ {id:'F13',cat:'D',name:'Reality Capture',short:'Drönare, LiDAR → 3D-modeller',desc:'Fångar verkligheten genom drönare, skanning, 360-bilder och punktmoln för nuläge, dokumentation och analys.',uses:['drönare','punktmoln','360-bilder','före/efter'],data:['LiDAR','bilder','mesh','punktmoln']},
+ {id:'F14',cat:'D',name:'Storytelling',short:'Berättelsedrivna informationsprodukter',desc:'Paketerar kartor, analys, text, bilder och media till pedagogiska berättelser för dialog och beslutsstöd.',uses:['StoryMap','dialog','rapport','kommunikation'],data:['kartor','diagram','text','media']}
+];
+const CHAINS={A:['Förstå situationen','Analysera mönster, samband, risker och geografiska skillnader.'],B:['Agera i verksamheten','Omvandla insikt till uppdrag, rutter, ärenden och operativa beslut.'],C:['Övervaka och automatisera','Följ förändring i realtid och låt data trigga nästa steg.'],D:['Dela och förankra','Publicera, samverka och kommunicera resultat till rätt målgrupp.']};
+const grid=document.getElementById('grid'), side=document.getElementById('side');
+function render(filter='ALL'){
+ grid.innerHTML='';
+ CATS.filter(c=>filter==='ALL'||c.id===filter).forEach(cat=>{
+  const wrap=document.createElement('div');wrap.className='cat';wrap.dataset.cat=cat.id;
+  wrap.innerHTML=`<div class="cat-head"><div class="bubble">${cat.id}</div><div><div class="cat-title">${cat.name}</div><div class="cat-sub">${cat.sub}</div></div></div><div class="cards"></div>`;
+  const cards=wrap.querySelector('.cards');
+  CAPS.filter(x=>x.cat===cat.id).forEach(cap=>{
+   const el=document.createElement('div');el.className='cap';el.dataset.id=cap.id;
+   el.innerHTML=`<span class="id">${cap.id}</span><h3>${cap.name}</h3><p>${cap.short}</p>`;
+   el.onclick=()=>select(cap.id);
+   cards.appendChild(el);
+  });
+  grid.appendChild(wrap);
+ });
+}
+function select(id){
+ document.querySelectorAll('.cap').forEach(e=>e.classList.toggle('selected',e.dataset.id===id));
+ const cap=CAPS.find(x=>x.id===id), cat=CATS.find(c=>c.id===cap.cat), chain=CHAINS[cap.cat];
+ side.style.setProperty('--sel',cat.color);
+ side.innerHTML=`<h2>${cat.name}</h2><p class="small">${cat.sub}</p><div class="detail-card"><div class="detail-id">${cap.id}</div><div class="detail-title">${cap.name}</div><div class="detail-text">${cap.desc}</div><div class="chips">${cap.uses.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div><div class="detail-card"><div class="detail-title">Typiska datatyper</div><div class="chips">${cap.data.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div><div class="detail-card"><div class="detail-title">Roll i värdekedjan</div><div class="chain"><div class="step"><b>${chain[0]}</b><span>${chain[1]}</span></div><div class="step"><b>Nästa fråga</b><span>Vilka andra förmågor behövs för att gå från insikt till effekt?</span></div></div></div>`;
+}
+document.getElementById('toolbar').addEventListener('click',e=>{if(!e.target.matches('.btn'))return;document.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');render(e.target.dataset.filter)});
+render();select('F1');
+</script>
+</body>
+</html>
